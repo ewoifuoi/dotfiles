@@ -1,31 +1,57 @@
+output "Virtual-1" {
+    mode custom=true "3840x2160@60"
+    scale 2
+}
+
+prefer-no-csd
+
 layout {
-	    gaps 6
-	        default-column-width { proportion 0.5; }
+    gaps 12
+    default-column-width { proportion 0.5; }
 
-		    focus-ring {
-			            width 2
-				            active-color "#89b4fa"
-					        }
-					}
+    focus-ring {
+        width 2
+        active-color "#89b4fa"
+    }
+}
 
-					binds {
-						    Mod+Return { spawn "kitty"; }
-						        Mod+Q { close-window; }
-							    Mod+Shift+E { quit; }
+window-rule {
+    geometry-corner-radius 14
+    clip-to-geometry true
+    draw-border-with-background false
 
-							        Mod+H { focus-column-left; }
-								    Mod+L { focus-column-right; }
-								        Mod+J { focus-window-down; }
-									    Mod+K { focus-window-up; }
+    background-effect {
+        blur true
+    }
+}
 
-									        Mod+Ctrl+H { move-column-left; }
-										    Mod+Ctrl+L { move-column-right; }
+window-rule {
+    match is-floating=true
 
-										        Mod+I { focus-workspace-up; }
-											    Mod+U { focus-workspace-down; }
+    background-effect {
+        xray false
+    }
+}
 
-											        Mod+R { switch-preset-column-width; }
-												    Mod+M { maximize-column; }
-												        Mod+F { fullscreen-window; }
-												}
-					spawn-at-startup "vmware-user-suid-wrapper"
+binds {
+    Mod+Return { spawn "kitty"; }
+    Mod+Q { close-window; }
+    Mod+Shift+E { quit; }
+
+    Mod+H { focus-column-left; }
+    Mod+L { focus-column-right; }
+    Mod+J { focus-window-down; }
+    Mod+K { focus-window-up; }
+
+    Mod+Ctrl+H { move-column-left; }
+    Mod+Ctrl+L { move-column-right; }
+
+    Mod+I { focus-workspace-up; }
+    Mod+U { focus-workspace-down; }
+
+    Mod+R { switch-preset-column-width; }
+    Mod+M { maximize-column; }
+    Mod+F { fullscreen-window; }
+}
+
+spawn-at-startup "vmware-user-suid-wrapper"
