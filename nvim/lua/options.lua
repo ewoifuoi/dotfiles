@@ -9,18 +9,6 @@ opt.relativenumber = true
 opt.list = true
 opt.breakindent = true
 
-vim.g.clipboard = {
-    name = 'xclip',
-    copy = {
-        ['+'] =  'xclip -selection clipboard',
-        ['*'] =  'xclip -selection primary',
-    },
-    paste = {
-        ['+'] = 'xclip -selection clipboard -o',
-        ['*'] = 'xclip -selection primary -o',
-    },
-    cache_enabled = true,
-}
 
 -- 当 NvimTree 是仅存的最后一个窗口时，自动关闭 Neovim
 vim.api.nvim_create_autocmd("BufEnter", {
