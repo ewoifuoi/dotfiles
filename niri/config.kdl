@@ -5,10 +5,15 @@ output "Virtual-1" {
 
 prefer-no-csd
 
+layer-rule {    
+	match namespace="^awww-daemon$"    
+	place-within-backdrop true
+}
+
 layout {
     gaps 12
+    background-color "transparent"
     default-column-width { proportion 0.5; }
-
     focus-ring {
         width 2
         active-color "#89b4fa"
@@ -19,7 +24,6 @@ window-rule {
     geometry-corner-radius 14
     clip-to-geometry true
     draw-border-with-background false
-
     background-effect {
         blur true
     }
@@ -27,31 +31,30 @@ window-rule {
 
 window-rule {
     match is-floating=true
-
     background-effect {
         xray false
     }
 }
 
+
+
 binds {
+
     Mod+Return { spawn "kitty"; }
     Mod+Q { close-window; }
     Mod+Shift+E { quit; }
-
     Mod+H { focus-column-left; }
     Mod+L { focus-column-right; }
     Mod+J { focus-window-down; }
     Mod+K { focus-window-up; }
-
     Mod+Ctrl+H { move-column-left; }
     Mod+Ctrl+L { move-column-right; }
-
     Mod+I { focus-workspace-up; }
     Mod+U { focus-workspace-down; }
-
     Mod+R { switch-preset-column-width; }
     Mod+M { maximize-column; }
     Mod+F { fullscreen-window; }
 }
 
 spawn-at-startup "vmware-user-suid-wrapper"
+spawn-at-startup "awww-daemon"
